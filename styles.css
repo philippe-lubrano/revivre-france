@@ -2452,3 +2452,485 @@ details.faq-item[open] > summary::after {
         padding: 13px 16px;
     }
 }
+
+/* ==========================================================================
+   Campagne de dons (campagne-de-dons.html)
+   ========================================================================== */
+
+.campaign-deadline {
+    margin: 26px 0 0;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+.campaign-note {
+    max-width: 760px;
+    margin: 26px auto 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+/* Liste à coches dans l'encadré objectif : bloc centré qui se resserre sur son contenu */
+.highlight-box .check-list {
+    list-style: none;
+    width: fit-content;
+    max-width: 100%;
+    margin: 16px auto 20px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    text-align: left;
+}
+
+.highlight-box .check-list li {
+    position: relative;
+    margin: 0;
+    padding-left: 28px;
+    font-size: 1.05rem;
+    line-height: 1.55;
+}
+
+.highlight-box .check-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--accent);
+    font-weight: 800;
+}
+
+/* Section « objectif » : encadré plus compact */
+#objectif {
+    padding: 42px 0;
+}
+
+#objectif .highlight-box {
+    padding: clamp(24px, 3.4vw, 36px) clamp(20px, 3vw, 34px);
+}
+
+#objectif .highlight-box h3 {
+    margin: 0 0 10px;
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+
+#objectif .highlight-box p {
+    margin: 0 0 12px;
+    line-height: 1.6;
+}
+
+#objectif .highlight-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* Bandeau d'appel à l'action */
+.cta-band {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 42px);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 214, 104, 0.3) 0%, rgba(213, 235, 247, 0.9) 100%);
+    border: 1px solid rgba(48, 113, 148, 0.18);
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(48, 113, 148, 0.1);
+}
+
+.cta-band-title {
+    margin: 0 0 16px;
+    font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.cta-band-text {
+    max-width: 720px;
+    margin: 0 auto 12px;
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+.cta-band-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+.cta-band-note {
+    margin: 20px 0 0;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+.hero-buttons .btn {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.cta-band-actions .btn,
+.share-actions .btn {
+    margin: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Encadrés informatifs de la page */
+#fiscalite .info-box,
+#engagement .info-box {
+    margin-top: 40px;
+}
+
+/* Frise des paliers */
+.tier-list {
+    position: relative;
+    list-style: none;
+    max-width: 780px;
+    margin: 34px auto 0;
+    padding: 0;
+}
+
+.tier-list::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--secondary) 0%, var(--neutral-light) 100%);
+}
+
+.tier-item {
+    position: relative;
+    padding: 0 0 20px 48px;
+}
+
+.tier-item:last-child {
+    padding-bottom: 0;
+}
+
+.tier-item::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 14px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 5px solid var(--primary);
+    background: var(--white);
+    transform: translateX(-50%);
+}
+
+.tier-item.is-reached::before {
+    background: var(--primary);
+}
+
+.tier-item.is-reached .tier-amount {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.tier-item.is-goal::before {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 214, 104, 0.35);
+}
+
+.tier-amount {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: rgba(48, 113, 148, 0.1);
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Objectif de la campagne : pastille jaune tant qu'il n'est pas atteint */
+.tier-item.is-goal .tier-amount {
+    background: var(--accent);
+    color: var(--text-dark);
+}
+
+/* Objectif atteint ou dépassé : le palier reprend l'apparence des autres */
+.tier-item.is-goal.is-reached .tier-amount {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.tier-item.is-goal.is-reached::before {
+    border-color: var(--primary);
+    box-shadow: none;
+}
+
+.tier-label {
+    color: var(--text-dark);
+}
+
+/* Listes de contenu des cartes « À quoi serviront les dons ? » */
+.donation-list {
+    margin: 0 0 18px;
+    padding-left: 1.15rem;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+.donation-list li {
+    margin: 6px 0;
+}
+
+.donation-list li::marker {
+    color: var(--secondary);
+}
+
+.card .donation-card-note {
+    margin-top: 18px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Montants suggérés */
+.amount-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 34px;
+}
+
+@media (min-width: 900px) {
+    .amount-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.amount-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 22px 16px;
+    background: var(--white);
+    border: 2px solid var(--neutral-dark);
+    border-radius: 14px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.amount-card:hover,
+.amount-card:focus-visible {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(48, 113, 148, 0.18);
+}
+
+.amount-card:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.amount-value {
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--primary);
+}
+
+.amount-card.is-free .amount-value {
+    font-size: 1.25rem;
+}
+
+.amount-cost {
+    font-size: 0.92rem;
+    color: var(--text-light);
+}
+
+.amount-hint {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+/* Partage */
+.prose .share-reasons {
+    display: grid;
+    gap: 8px;
+    width: fit-content;
+    max-width: 620px;
+    margin: 0 auto 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.prose .share-reasons li {
+    position: relative;
+    margin: 0;
+    padding-left: 26px;
+}
+
+.prose .share-reasons li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.share-actions .btn {
+    padding: 12px 22px;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.share-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 130;
+    max-width: min(92vw, 460px);
+    margin: 0;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 0.95rem;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(31, 84, 117, 0.35);
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.share-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media (max-width: 600px) {
+    .tier-item {
+        padding-left: 40px;
+    }
+
+    .tier-amount {
+        display: block;
+        width: fit-content;
+        margin: 0 0 4px;
+    }
+
+    .cta-band-actions .btn,
+    .share-actions .btn {
+        flex: 1 1 100%;
+    }
+}
+
+/* Jauge de la cagnotte */
+.campaign-progress {
+    max-width: 900px;
+    margin: 36px auto 0;
+    text-align: left;
+}
+
+.campaign-progress[hidden] {
+    display: none;
+}
+
+.progress-card {
+    padding: clamp(20px, 3vw, 30px);
+    background: var(--white);
+    border: 1px solid rgba(48, 113, 148, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(48, 113, 148, 0.12);
+}
+
+.progress-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 18px;
+}
+
+.progress-eyebrow {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: 0.01em;
+}
+
+.progress-amounts {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+}
+
+.progress-amount {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--primary);
+}
+
+.progress-goal {
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+.progress-track {
+    height: 16px;
+    margin: 18px 0 14px;
+    border-radius: 999px;
+    background: rgba(48, 113, 148, 0.12);
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+    transition: width 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.progress-foot {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.98rem;
+    color: var(--text-light);
+}
+
+.progress-foot strong {
+    color: var(--primary);
+}
+
+.progress-updated {
+    margin: 10px 0 0;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .amount-card,
+    .share-toast,
+    .progress-fill {
+        transition: none;
+    }
+}

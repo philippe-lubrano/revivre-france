@@ -1,6 +1,6 @@
 (function () {
   const testimonials = [
-  {
+  /* {
     "comment": "La bienveillance et l'écoute des animateurs et des participants. Merci.",
     "name": "Sylvie",
     "date": "février 2026"
@@ -14,7 +14,7 @@
     "comment": "Bienveillance. Non jugement.",
     "name": "Ludivine",
     "date": "janvier 2026"
-  },
+  }, */
   {
     "comment": "Merci pour votre écoute, vos conseils et votre bienveillance. C'est la première fois que je participe à un groupe de parole et j'en retire une expérience très positive. Les temps de parole étaient bien répartis et les animateurs ont su poser les bases pour une conversation très enrichissante et sans jugement.",
     "name": "Danielle",
@@ -25,7 +25,7 @@
     "name": "Emilie",
     "date": "janvier 2026"
   },
-  {
+  /* {
     "comment": "Le nombre restreint de participants, la bienveillance ambiante, l'animation et les expériences partagées.",
     "name": "Jérôme",
     "date": "janvier 2026"
@@ -39,7 +39,7 @@
     "comment": "Moment de partage de collectivité de s'écouter d'être entendu et de ne pas être jugée partager un bon moment.",
     "name": "Aurore",
     "date": "janvier 2026"
-  },
+  }, */
   {
     "comment": "Nos animateurs très chaleureux et bienveillants. Puis le fait que tout le monde a fait sa météo intérieure avec beaucoup d'écoute et de conseils.",
     "name": "Sandra",
@@ -50,11 +50,11 @@
     "name": "Guillaume",
     "date": "janvier 2026"
   },
-  {
+  /* {
     "comment": "Respect de l'ensemble des personnes dans la réunion, temps de parole pour chacun, compréhension et non jugement.",
     "name": "Marie",
     "date": "janvier 2026"
-  },
+  }, */
   {
     "comment": "Les échanges, la bienveillance, la convivialité.",
     "name": "Mel",
@@ -75,7 +75,7 @@
     "name": "William",
     "date": "décembre 2025"
   },
-  {
+  /* {
     "comment": "Les temps d'échanges détaillés.",
     "name": "Pénélope",
     "date": "décembre 2025"
@@ -94,7 +94,7 @@
     "comment": "Les échanges constructifs dans la bienveillance.",
     "name": "Carole",
     "date": "décembre 2025"
-  }
+  } */
   ]
 
   window.testimonials = testimonials
