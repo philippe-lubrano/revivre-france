@@ -1,6 +1,6 @@
 (function () {
   const SHARE_TITLE = 'Campagne de dons — Revivre-France';
-  const SHARE_TEXT = 'Soutenez Revivre-France : aidons ensemble les personnes concernées par les troubles anxieux.';
+  const SHARE_MESSAGE = 'Revivre-France, association d’aide aux personnes touchées par les troubles anxieux, lance sa collecte de fin d’année. Objectif : 5000 € avant le 31/12. Un don de 100 € ne coûte que 34 € après impôt.';
 
   const pageUrl = window.location.href.split('#')[0];
   const toast = document.getElementById('share-toast');
@@ -16,10 +16,10 @@
     }, 5000);
   };
 
-  const copyLink = async () => {
+  const copyText = async (text) => {
     if (navigator.clipboard && window.isSecureContext) {
       try {
-        await navigator.clipboard.writeText(pageUrl);
+        await navigator.clipboard.writeText(text);
         return true;
       } catch (error) {
         // On tente la méthode de secours ci-dessous.
@@ -28,7 +28,7 @@
 
     // Secours pour les navigateurs anciens ou les pages ouvertes en file://
     const field = document.createElement('textarea');
-    field.value = pageUrl;
+    field.value = text;
     field.setAttribute('readonly', '');
     field.style.position = 'fixed';
     field.style.top = '-1000px';
@@ -46,10 +46,12 @@
     return copied;
   };
 
+  const copyLink = () => copyText(pageUrl);
+
   const shareCampaign = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: pageUrl });
+        await navigator.share({ title: SHARE_TITLE, text: SHARE_MESSAGE, url: pageUrl });
         return;
       } catch (error) {
         // Partage annulé par l'utilisateur : on ne fait rien.
@@ -77,6 +79,15 @@
     });
   });
 
+  document.querySelectorAll('[data-share-message]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const copied = await copyText(`${SHARE_MESSAGE}\n\n${pageUrl}`);
+      showToast(copied
+        ? 'Message copié : collez-le dans un SMS, un e-mail ou un message sur les réseaux sociaux.'
+        : 'La copie a échoué : sélectionnez le message affiché sur la page pour le copier.');
+    });
+  });
+
   // ------------------------------------------------------------------------
   //  Cagnotte : jauge de progression alimentée par cagnotte.json
   //  (montant mis à jour depuis l'administration : banniere/admin.php)
@@ -84,11 +95,13 @@
   const formatEuros = (value) => new Intl.NumberFormat('fr-FR', {
     style: 'currency',
     currency: 'EUR',
+    useGrouping: false,
     minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
     maximumFractionDigits: 2
   }).format(value);
 
   const formatPourcentage = (value) => new Intl.NumberFormat('fr-FR', {
+    useGrouping: false,
     maximumFractionDigits: value < 10 ? 1 : 0
   }).format(value);
 
